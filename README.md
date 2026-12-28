@@ -43,10 +43,10 @@ This command will move the starter code to the **example** directory and create 
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch:
+Two independent workflows run on pushes, pull requests, and manual dispatch:
 
-- **Lint & Typecheck:** `npx expo lint` and `npx tsc --noEmit`.
-- **Android Release APK:** generates the native Android project with `npx expo prebuild --platform android`, builds a signed APK with `assembleRelease`, and uploads `rapha-el-release-apk` as a workflow artifact.
+- **CI (`.github/workflows/ci.yml`):** runs `npm run lint` and `npm run typecheck` in the **Lint & Typecheck** job.
+- **Android APK (`.github/workflows/android-apk.yml`):** runs the **Android Release APK** job independently of lint/typecheck. It generates the native Android project with `npx expo prebuild --platform android`, builds a signed APK with `assembleRelease`, and uploads `rapha-el-release-apk` as a workflow artifact.
 
 By default CI signs the APK with an ephemeral keystore generated per run (installable for testing, but its signature changes every build). To use a stable signing key, add these repository secrets:
 
