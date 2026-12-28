@@ -41,6 +41,20 @@ This command will move the starter code to the **example** directory and create 
 - If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
+## CI
+
+`.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch:
+
+- **Lint & Typecheck:** `npx expo lint` and `npx tsc --noEmit`.
+- **Android Release APK:** generates the native Android project with `npx expo prebuild --platform android`, builds a signed APK with `assembleRelease`, and uploads `rapha-el-release-apk` as a workflow artifact.
+
+By default CI signs the APK with an ephemeral keystore generated per run (installable for testing, but its signature changes every build). To use a stable signing key, add these repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` — base64-encoded `.jks` keystore
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:

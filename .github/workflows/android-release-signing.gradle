@@ -1,0 +1,24 @@
+// Applies release signing to the CNG-generated Android project in CI
+// without committing or hand-editing any native files.
+//
+// Registered from gradle.beforeProject so this callback runs before AGP's own
+// afterEvaluate (where the release variant is created and signing is wired up).
+gradle.beforeProject { project ->
+    project.afterEvaluate {
+        def storePath = System.getenv('ANDROID_KEYSTORE_PATH')
+        if (!storePath || !project.plugins.hasPlugin('com.android.application')) {
+            return
+        }
+        def android = project.extensions.findByName('android')
+        if (android == null) {
+            return
+        }
+        def signingConfig = android.signingConfigs.findByName('ciRelease')
+            ?: android.signingConfigs.create('ciRelease')
+        signingConfig.storeFile = project.file(storePath)
+        signingConfig.storePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+        signingConfig.keyAlias = System.getenv('ANDROID_KEY_ALIAS')
+        signingConfig.keyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+        android.buildTypes.release.signingConfig = signingConfig
+    }
+}
